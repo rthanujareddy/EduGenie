@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>EduGenie - AI Learning Assistant</title>
+
+    <link rel="stylesheet"
+          href="style.css">
+
+
+    <!-- =========================
+         MATHJAX
+         ========================= -->
+
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [
+                    ['\\(', '\\)'],
+                    ['$', '$']
+                ],
+
+                displayMath: [
+                    ['\\[', '\\]'],
+                    ['$$', '$$']
+                ]
+            },
+
+            options: {
+                skipHtmlTags: [
+                    'script',
+                    'noscript',
+                    'style',
+                    'textarea',
+                    'pre',
+                    'code'
+                ]
+            }
+        };
+    </script>
+
+    <script
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
+    </script>
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================
+         HEADER
+         ========================= -->
+
+    <header>
+
+        <h1>🎓 EduGenie</h1>
+
+        <p>
+            Your AI-Powered Educational Assistant
+        </p>
+
+    </header>
+
+
+
+    <!-- =========================
+         MAIN
+         ========================= -->
+
+    <main>
+
+
+        <!-- =========================
+             HERO
+             ========================= -->
+
+        <section class="hero">
+
+            <h2>
+                Learn Smarter with AI
+            </h2>
+
+            <p>
+                Ask questions, understand difficult concepts,
+                generate quizzes, summarize study material,
+                and create personalized learning paths.
+            </p>
+
+        </section>
+
+
+
+        <!-- =========================
+             FEATURES
+             ========================= -->
+
+        <section class="features">
+
+
+            <div class="feature-card"
+                 onclick="showSection('askSection')">
+
+                <div class="icon">
+                    🤖
+                </div>
+
+                <h3>
+                    Ask Questions
+                </h3>
+
+                <p>
+                    Get intelligent answers to your
+                    educational questions.
+                </p>
+
+            </div>
+
+
+
+            <div class="feature-card"
+                 onclick="showSection('explainSection')">
+
+                <div class="icon">
+                    📚
+                </div>
+
+                <h3>
+                    Explain Concepts
+                </h3>
+
+                <p>
+                    Understand difficult topics
+                    in simple language.
+                </p>
+
+            </div>
+
+
+
+            <div class="feature-card"
+                 onclick="showSection('quizSection')">
+
+                <div class="icon">
+                    📝
+                </div>
+
+                <h3>
+                    Generate Quiz
+                </h3>
+
+                <p>
+                    Create topic-specific quizzes
+                    for self-evaluation.
+                </p>
+
+            </div>
+
+
+
+            <div class="feature-card"
+                 onclick="showSection('summarySection')">
+
+                <div class="icon">
+                    📄
+                </div>
+
+                <h3>
+                    Summarize
+                </h3>
+
+                <p>
+                    Turn lengthy study material
+                    into useful summaries.
+                </p>
+
+            </div>
+
+
+
+            <div class="feature-card"
+                 onclick="showSection('pathSection')">
+
+                <div class="icon">
+                    🗺️
+                </div>
+
+                <h3>
+                    Learning Path
+                </h3>
+
+                <p>
+                    Get a personalized roadmap
+                    for any subject.
+                </p>
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- =========================
+             ASK QUESTION
+             ========================= -->
+
+        <section class="tool-section"
+                 id="askSection">
+
+            <h2>
+                🤖 Ask EduGenie
+            </h2>
+
+            <p>
+                Ask any educational question.
+            </p>
+
+            <textarea
+                id="question"
+                placeholder="Example: What is the largest ocean?">
+            </textarea>
+
+            <button onclick="askQuestion()">
+                Ask EduGenie
+            </button>
+
+            <div
+                id="answer"
+                class="result">
+            </div>
+
+        </section>
+
+
+<section class="tool-section" id="historySection">
+
+    <h2>🕒 Recent Questions</h2>
+
+    <p>
+        Your recent EduGenie questions.
+    </p>
+
+    <div id="questionHistory">
+        <p>No questions yet.</p>
+    </div>
+
+    <button onclick="clearHistory()">
+        Clear History
+    </button>
+
+</section>
+        <!-- =========================
+             EXPLAIN CONCEPT
+             ========================= -->
+
+        <section class="tool-section"
+                 id="explainSection">
+
+            <h2>
+                📚 Explain a Concept
+            </h2>
+
+            <p>
+                Enter a topic and EduGenie will
+                explain it in simple language.
+            </p>
+
+            <input
+                type="text"
+                id="concept"
+                placeholder="Example: Explain recursion">
+
+            <button onclick="explainConcept()">
+                Explain Concept
+            </button>
+
+            <div
+                id="explanation"
+                class="result">
+            </div>
+
+        </section>
+
+
+
+        <!-- =========================
+             QUIZ
+             ========================= -->
+
+       <section class="tool-section" id="quizSection">
+
+    <h2>📝 Interactive Quiz</h2>
+
+    <p>
+        Enter a topic and EduGenie will generate a quiz
+        to test your knowledge.
+    </p>
+
+    <input
+        type="text"
+        id="quizTopic"
+        placeholder="Example: Java OOP"
+    >
+
+    <button onclick="generateQuiz()">
+        Generate Quiz
+    </button>
+
+    <div id="quizResult" class="result"></div>
+
+</section>
+
+
+        <!-- =========================
+             SUMMARY
+             ========================= -->
+
+        <section class="tool-section"
+                 id="summarySection">
+
+            <h2>
+                📄 Summarize Study Material
+            </h2>
+
+            <p>
+                Paste your study material and
+                EduGenie will create a concise summary.
+            </p>
+
+            <textarea
+                id="studyMaterial"
+                placeholder="Paste your study material here...">
+            </textarea>
+
+            <button onclick="summarizeMaterial()">
+                Summarize
+            </button>
+
+            <div
+                id="summaryResult"
+                class="result">
+            </div>
+
+        </section>
+
+
+
+        <!-- =========================
+             LEARNING PATH
+             ========================= -->
+
+        <section class="tool-section"
+                 id="pathSection">
+
+            <h2>
+                🗺️ Personalized Learning Path
+            </h2>
+
+            <p>
+                Enter a subject and EduGenie will
+                create a structured learning roadmap.
+            </p>
+
+            <input
+                type="text"
+                id="learningTopic"
+                placeholder="Example: SQL">
+
+            <button onclick="generateLearningPath()">
+                Generate Learning Path
+            </button>
+
+            <div
+                id="pathResult"
+                class="result">
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+
+    <!-- =========================
+         FOOTER
+         ========================= -->
+
+    <footer>
+
+        <p>
+            © 2026 EduGenie | AI-Powered Learning Assistant
+        </p>
+
+    </footer>
+
+
+
+    <!-- =========================
+         JAVASCRIPT
+         ========================= -->
+
+    <script src="script.js"></script>
+
+
+</body>
+
+</html>
